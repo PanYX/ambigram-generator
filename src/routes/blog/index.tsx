@@ -6,6 +6,7 @@ import { BlogCard } from '@/components/blog-card';
 import { envConfigs } from '@/config';
 import { formatPostDate } from '@/content/posts';
 import { getBlogPostsFn } from '@/content/posts/server';
+import { seoMeta } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
 import { getLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
 
@@ -19,21 +20,19 @@ export const Route = createFileRoute('/blog/')({
     const locale = loaderData?.locale;
     const urlFor = (loc: string) =>
       localizeUrl(`${envConfigs.app_url}/blog`, { locale: loc as any }).href;
+    const title = `${m['blog.title']({}, { locale: locale as any })} | ${envConfigs.app_name}`;
+    const description = m['blog.description']({}, { locale: locale as any });
+    const canonical = urlFor(locale ?? 'en');
     return {
-      meta: [
-        { title: `${m['blog.title']({}, { locale: locale as any })} | ${envConfigs.app_name}` },
-        {
-          name: 'description',
-          content: m['blog.description']({}, { locale: locale as any }),
-        },
-      ],
+      meta: seoMeta({ title, description, url: canonical }),
       links: [
-        { rel: 'canonical', href: urlFor(locale ?? 'en') },
+        { rel: 'canonical', href: canonical },
         ...locales.map((loc) => ({
           rel: 'alternate',
           hrefLang: loc,
           href: urlFor(loc),
         })),
+        { rel: 'alternate', hrefLang: 'x-default', href: urlFor('en') },
       ],
     };
   },

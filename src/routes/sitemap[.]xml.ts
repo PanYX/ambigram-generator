@@ -1,12 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router';
 
 import { envConfigs } from '@/config';
+import { enableDatabaseFeatures } from '@/config/features';
 import { getLocalPosts, mergePosts } from '@/content/posts';
 import { baseLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
 
 const STATIC_PATHS = [
   '',
-  '/pricing',
+  ...(enableDatabaseFeatures ? ['/pricing'] : []),
   '/blog',
   '/privacy-policy',
   '/terms-of-service',
@@ -55,30 +56,41 @@ export const Route = createFileRoute('/sitemap.xml')({
           priority: path === '' ? 1 : 0.8,
         }));
 
-        // Blog posts: db posts merged with local MDX posts.
-        try {
-          const { listPublishedArticles } = await import(
-            '@/modules/posts/service'
-          );
-          const rows = await listPublishedArticles().catch(() => []);
-          const dbPosts = rows.map((row) => ({
-            slug: row.slug,
-            title: row.title || row.slug,
-            description: row.description || '',
-            createdAt: new Date(row.createdAt).toISOString(),
-            source: 'db' as const,
-          }));
-          const posts = mergePosts(dbPosts, getLocalPosts(baseLocale));
-          for (const post of posts) {
-            entries.push({
-              path: `/blog/${post.slug}`,
-              lastModified: post.createdAt,
-              changeFrequency: 'monthly',
-              priority: 0.6,
-            });
+        if (enableDatabaseFeatures) {
+          // Blog posts: db posts merged with local MDX posts.
+          try {
+            const { listPublishedArticles } = await import(
+              '@/modules/posts/service'
+            );
+            const rows = await listPublishedArticles().catch(() => []);
+            const dbPosts = rows.map((row) => ({
+              slug: row.slug,
+              title: row.title || row.slug,
+              description: row.description || '',
+              createdAt: new Date(row.createdAt).toISOString(),
+              source: 'db' as const,
+            }));
+            const posts = mergePosts(dbPosts, getLocalPosts(baseLocale));
+            for (const post of posts) {
+              entries.push({
+                path: `/blog/${post.slug}`,
+                lastModified: post.createdAt,
+                changeFrequency: 'monthly',
+                priority: 0.6,
+              });
+            }
+          } catch {
+            // Database unreachable — static paths + local posts still listed.
+            for (const post of getLocalPosts(baseLocale)) {
+              entries.push({
+                path: `/blog/${post.slug}`,
+                lastModified: post.createdAt,
+                changeFrequency: 'monthly',
+                priority: 0.6,
+              });
+            }
           }
-        } catch {
-          // Database unreachable — static paths + local posts still listed.
+        } else {
           for (const post of getLocalPosts(baseLocale)) {
             entries.push({
               path: `/blog/${post.slug}`,

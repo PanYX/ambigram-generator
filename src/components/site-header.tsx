@@ -9,6 +9,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { LocaleSelector } from "@/components/locale-selector";
 import { SiteUserMenu } from "@/components/site-user-menu";
 import { useSession } from "@/core/auth/client";
+import { enableDatabaseFeatures } from "@/config/features";
 import { cn } from "@/lib/utils";
 import { envConfigs } from "@/config";
 
@@ -27,19 +28,24 @@ export function SiteHeader({
 }: {
   navLinks?: NavLink[];
 }) {
-    const [mobileOpen, setMobileOpen] = useState(false);
-  const { data: session } = useSession();
-  const user = session?.user;
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        {/* Brand */}
-        <Link href="/" className="flex items-center">
-          <span className="font-serif italic text-lg">{envConfigs.app_name}</span>
+        <Link href="/" className="flex min-w-0 items-center gap-2">
+          <img
+            src={envConfigs.app_logo}
+            alt=""
+            width={32}
+            height={32}
+            className="size-8 shrink-0 rounded-lg"
+          />
+          <span className="truncate font-serif text-lg italic">
+            {envConfigs.app_name}
+          </span>
         </Link>
 
-        {/* Desktop nav */}
         <nav className="hidden items-center gap-6 md:flex">
           {navLinks?.map((link) =>
             isExternalHref(link.href) ? (
@@ -65,28 +71,12 @@ export function SiteHeader({
           )}
         </nav>
 
-        {/* Desktop actions */}
         <div className="hidden items-center gap-3 md:flex">
           <LocaleSelector />
           <ThemeToggle />
-          {user ? (
-            <SiteUserMenu
-              name={user.name || "User"}
-              email={user.email}
-              image={user.image}
-            />
-          ) : (
-            <Link
-              href="/settings"
-              className={cn(buttonVariants(), "gap-1.5")}
-            >
-              {m["common.nav.get_started"]()}
-              <ArrowRight className="size-4" />
-            </Link>
-          )}
+          {enableDatabaseFeatures ? <AccountActions /> : null}
         </div>
 
-        {/* Mobile toggle */}
         <button
           className="md:hidden p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -97,7 +87,6 @@ export function SiteHeader({
         </button>
       </div>
 
-      {/* Mobile menu */}
       {mobileOpen && (
         <div className="border-t border-border px-4 pb-4 pt-2 md:hidden">
           <nav className="flex flex-col gap-2">
@@ -130,24 +119,38 @@ export function SiteHeader({
             <LocaleSelector />
             <ThemeToggle />
             <div className="flex-1" />
-            {user ? (
-              <SiteUserMenu
-                name={user.name || "User"}
-                email={user.email}
-                image={user.image}
-              />
-            ) : (
-              <Link
-                href="/settings"
-                className={cn(buttonVariants(), "gap-1.5")}
-                onClick={() => setMobileOpen(false)}
-              >
-                {m["common.nav.get_started"]()}
-              </Link>
-            )}
+            {enableDatabaseFeatures ? (
+              <AccountActions onNavigate={() => setMobileOpen(false)} />
+            ) : null}
           </div>
         </div>
       )}
     </header>
+  );
+}
+
+function AccountActions({ onNavigate }: { onNavigate?: () => void }) {
+  const { data: session } = useSession();
+  const user = session?.user;
+
+  if (user) {
+    return (
+      <SiteUserMenu
+        name={user.name || "User"}
+        email={user.email}
+        image={user.image}
+      />
+    );
+  }
+
+  return (
+    <Link
+      href="/settings"
+      className={cn(buttonVariants(), "gap-1.5")}
+      onClick={onNavigate}
+    >
+      {m["common.nav.get_started"]()}
+      <ArrowRight className="size-4" />
+    </Link>
   );
 }

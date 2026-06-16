@@ -185,7 +185,7 @@ export function getSettings(): Setting[] {
     { name: 'resend_sender_email', title: 'Sender Email', type: 'text', placeholder: 'hello@example.com', group: 'resend', tab: 'email' },
 
     // ─── Storage / R2 ────────────────────────────────────────────────
-    // Keys mirror the original ShipAny Two (`r2_*`) so existing DB config is read as-is.
+    // 兼容原模板的 `r2_*` 配置键，已有数据库配置可继续读取。
     { name: 'r2_access_key', title: 'Cloudflare Access Key', type: 'text', placeholder: '', group: 'r2', tab: 'storage' },
     { name: 'r2_secret_key', title: 'Cloudflare Secret Key', type: 'password', placeholder: '', group: 'r2', tab: 'storage' },
     { name: 'r2_bucket_name', title: 'Bucket Name', type: 'text', placeholder: '', group: 'r2', tab: 'storage' },

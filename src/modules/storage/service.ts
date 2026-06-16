@@ -4,7 +4,7 @@ import { getAllConfigs, type ConfigMap } from '@/modules/config/service';
 /**
  * Storage config is DB-driven (like auth/payment/email): values come from the
  * admin "Storage" settings, merged over env via getAllConfigs(). Keys mirror the
- * original ShipAny Two (`r2_*`).
+ * 原模板的 `r2_*` 配置键。
  */
 function isConfigured(configs: ConfigMap): boolean {
   return Boolean(

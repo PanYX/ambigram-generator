@@ -1,5 +1,5 @@
 import type { MDXComponents } from "mdx/types";
-import type { AnchorHTMLAttributes, HTMLAttributes } from "react";
+import type { AnchorHTMLAttributes, HTMLAttributes, TableHTMLAttributes, TdHTMLAttributes, ThHTMLAttributes } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -93,5 +93,31 @@ export const mdxComponents: MDXComponents = {
     ),
     hr: ({ className, ...props }: HTMLAttributes<HTMLHRElement>) => (
       <hr className={cn("my-8 border-border", className)} {...props} />
+    ),
+    table: ({ className, ...props }: TableHTMLAttributes<HTMLTableElement>) => (
+      <div className="my-4 overflow-x-auto">
+        <table
+          className={cn("w-full border-collapse text-left text-sm", className)}
+          {...props}
+        />
+      </div>
+    ),
+    thead: ({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) => (
+      <thead className={cn("bg-muted/60", className)} {...props} />
+    ),
+    th: ({ className, ...props }: ThHTMLAttributes<HTMLTableCellElement>) => (
+      <th
+        className={cn(
+          "border border-border px-3 py-2 font-semibold text-foreground",
+          className
+        )}
+        {...props}
+      />
+    ),
+    td: ({ className, ...props }: TdHTMLAttributes<HTMLTableCellElement>) => (
+      <td
+        className={cn("border border-border px-3 py-2 align-top text-foreground/90", className)}
+        {...props}
+      />
     ),
 };

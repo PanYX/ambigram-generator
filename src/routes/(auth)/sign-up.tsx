@@ -7,6 +7,8 @@ import { localizeHref } from "@/paraglide/runtime.js";
 import { Link, useRouter } from "@/core/i18n/navigation";
 import { authClient, signIn, signUp, useSession } from "@/core/auth/client";
 import { envConfigs } from "@/config";
+import { enableDatabaseFeatures } from "@/config/features";
+import { DatabaseFeatureDisabled } from "@/components/database-feature-disabled";
 import { usePublicConfig } from "@/hooks/use-public-config";
 import { apiPost } from "@/lib/api-client";
 import { TextField } from "@/components/form-field";
@@ -38,6 +40,15 @@ const signUpSchema = z
   });
 
 function SignUpPage() {
+  if (!enableDatabaseFeatures) {
+    return (
+      <DatabaseFeatureDisabled
+        title="Sign up is temporarily hidden"
+        description="Auth depends on database tables. Enable VITE_ENABLE_DATABASE_FEATURES=true after database initialization to restore sign up."
+      />
+    );
+  }
+
     const router = useRouter();
   const { data: session, isPending: sessionPending } = useSession();
   // Set right before we navigate so the already-signed-in effect doesn't also fire.

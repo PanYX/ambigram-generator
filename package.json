@@ -1,5 +1,5 @@
 {
-  "name": "shipany-tanstack",
+  "name": "band-name-generator",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -21,7 +21,7 @@
     "rbac:assign": "tsx scripts/with-env.ts tsx scripts/assign-role.ts"
   },
   "dependencies": {
-    "@base-ui/react": "^1.3.0",
+    "@base-ui/react": "^1.5.0",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/modifiers": "^9.0.0",
     "@dnd-kit/sortable": "^10.0.0",
@@ -46,7 +46,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.0",
     "drizzle-orm": "^0.44.2",
-    "lucide-react": "^0.511.0",
+    "lucide-react": "^1.18.0",
     "markdown-it": "^14.2.0",
     "motion": "^12.38.0",
     "mysql2": "^3.14.0",
@@ -58,7 +58,7 @@
     "recharts": "3.8.0",
     "replicate": "^1.0.0",
     "resend": "^4.0.0",
-    "shadcn": "^4.2.0",
+    "shadcn": "^4.11.0",
     "simple-flakeid": "^0.0.5",
     "sonner": "^2.0.7",
     "stripe": "^18.5.0",
@@ -72,7 +72,7 @@
   "devDependencies": {
     "@inlang/paraglide-js": "^2.18.2",
     "@mdx-js/rollup": "^3.1.1",
-    "@tailwindcss/vite": "^4.3.0",
+    "@tailwindcss/vite": "^4.3.1",
     "@tanstack/react-query-devtools": "^5.101.0",
     "@types/markdown-it": "^14.1.2",
     "@types/node": "^22.0.0",
@@ -82,7 +82,8 @@
     "@vitejs/plugin-react": "^6.0.2",
     "drizzle-kit": "^0.31.4",
     "nitro": "3.0.260603-beta",
-    "tailwindcss": "^4.1.0",
+    "remark-gfm": "^4.0.1",
+    "tailwindcss": "^4.3.1",
     "tsx": "^4.21.0",
     "typescript": "^5.9.0",
     "vite": "^8.0.16",

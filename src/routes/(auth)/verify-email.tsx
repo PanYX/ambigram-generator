@@ -7,6 +7,8 @@ import { toast } from "sonner";
 import { Link, useRouter } from "@/core/i18n/navigation";
 import { authClient, useSession } from "@/core/auth/client";
 import { envConfigs } from "@/config";
+import { enableDatabaseFeatures } from "@/config/features";
+import { DatabaseFeatureDisabled } from "@/components/database-feature-disabled";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -58,6 +60,15 @@ function markSentNow(email?: string | null) {
 }
 
 function VerifyEmailPage() {
+  if (!enableDatabaseFeatures) {
+    return (
+      <DatabaseFeatureDisabled
+        title="Email verification is temporarily hidden"
+        description="Email verification depends on auth and database tables. Enable VITE_ENABLE_DATABASE_FEATURES=true after database initialization to restore it."
+      />
+    );
+  }
+
     const router = useRouter();
   const { data: session, isPending } = useSession();
   const [email, setEmail] = useState<string | null>(null);

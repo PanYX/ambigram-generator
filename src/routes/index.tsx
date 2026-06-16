@@ -1,15 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Header } from "@/blocks/header";
-import { Hero } from "@/blocks/hero";
-import { Features } from "@/blocks/features";
-import { Pricing } from "@/blocks/pricing";
-import { FAQ } from "@/blocks/faq";
 import { Blog } from "@/blocks/blog";
-import { CTA } from "@/blocks/cta";
 import { Footer } from "@/blocks/footer";
 import { SupportWidget } from "@/blocks/support-widget";
+import { BandNameGuide } from "@/blocks/band-name-guide";
+import { BandNameTool } from "@/blocks/band-name-tool";
 import { envConfigs } from "@/config";
+import { enableDatabaseFeatures } from "@/config/features";
 import { getBlogPostsFn } from "@/content/posts/server";
+import { seoMeta } from "@/lib/seo";
 import { m } from "@/paraglide/messages.js";
 import { getLocale, locales, localizeUrl } from "@/paraglide/runtime.js";
 
@@ -25,15 +24,12 @@ function HomePage() {
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Header />
       <main>
-        <Hero />
-        <Features />
-        <Pricing />
-        <FAQ />
+        <BandNameTool />
+        <BandNameGuide />
         <Blog posts={posts} />
-        <CTA />
       </main>
       <Footer />
-      <SupportWidget />
+      {enableDatabaseFeatures ? <SupportWidget /> : null}
     </div>
   );
 }
@@ -48,15 +44,13 @@ export const Route = createFileRoute('/')({
     const locale = loaderData?.locale ?? 'en';
     const urlFor = (loc: string) =>
       localizeUrl(`${envConfigs.app_url}/`, { locale: loc as any }).href;
+    const title = m['landing.hero.headline']({}, { locale: locale as any });
+    const description = m['landing.hero.subheadline']({}, { locale: locale as any });
+    const canonical = urlFor(locale);
     return {
-      meta: [
-        {
-          name: 'description',
-          content: m['landing.hero.subheadline']({}, { locale: locale as any }),
-        },
-      ],
+      meta: seoMeta({ title, description, url: canonical }),
       links: [
-        { rel: 'canonical', href: urlFor(locale) },
+        { rel: 'canonical', href: canonical },
         ...locales.map((loc) => ({
           rel: 'alternate',
           hrefLang: loc,

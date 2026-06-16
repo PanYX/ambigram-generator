@@ -7,6 +7,8 @@ import { localizeHref } from "@/paraglide/runtime.js";
 import { Link, useRouter } from "@/core/i18n/navigation";
 import { authClient, signIn, useSession } from "@/core/auth/client";
 import { envConfigs } from "@/config";
+import { enableDatabaseFeatures } from "@/config/features";
+import { DatabaseFeatureDisabled } from "@/components/database-feature-disabled";
 import { usePublicConfig } from "@/hooks/use-public-config";
 import { TextField } from "@/components/form-field";
 import { Button } from "@/components/ui/button";
@@ -31,6 +33,15 @@ const signInSchema = z.object({
 });
 
 function SignInPage() {
+  if (!enableDatabaseFeatures) {
+    return (
+      <DatabaseFeatureDisabled
+        title="Sign in is temporarily hidden"
+        description="Auth depends on database tables. Enable VITE_ENABLE_DATABASE_FEATURES=true after database initialization to restore sign in."
+      />
+    );
+  }
+
     const router = useRouter();
   const { data: session, isPending: sessionPending } = useSession();
   // Set right before we navigate so the already-signed-in effect doesn't also fire.

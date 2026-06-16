@@ -16,8 +16,10 @@ import { Plausible } from '@/components/analytics/plausible';
 import { GoogleOneTap } from '@/components/google-one-tap';
 import { Toaster } from '@/components/ui/sonner';
 import { envConfigs } from '@/config';
+import { enableDatabaseFeatures } from '@/config/features';
 import { getQueryClient } from '@/lib/query-client';
-import { getLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
+import { seoMeta } from '@/lib/seo';
+import { getLocale } from '@/paraglide/runtime.js';
 
 import '@fontsource-variable/inter';
 import '@fontsource/libre-baskerville/400.css';
@@ -25,45 +27,73 @@ import '@fontsource/libre-baskerville/700.css';
 import '@fontsource/libre-baskerville/400-italic.css';
 import '@/styles/globals.css';
 
-// Analytics IDs live in the DB config (1h-cached service). Fetched via a
-// server function so drizzle/db code never reaches the client bundle.
+function isEnabledFlag(value: string | undefined) {
+  const normalized = value?.toLowerCase();
+  return normalized === '1' || normalized === 'true';
+}
+
+function getPlausibleDomain() {
+  const configuredDomain = envConfigs.plausible_domain?.trim();
+  if (configuredDomain) return configuredDomain;
+
+  try {
+    return new URL(envConfigs.app_url).hostname;
+  } catch {
+    return '';
+  }
+}
+
+function getDefaultAnalyticsConfigs() {
+  if (isEnabledFlag(envConfigs.analytics_disabled)) {
+    return { gaId: '', plausibleDomain: '', plausibleSrc: '' };
+  }
+
+  return {
+    gaId: '',
+    plausibleDomain: getPlausibleDomain(),
+    plausibleSrc: envConfigs.plausible_src?.trim() || 'https://ev.adlude.com/js/script.js',
+  };
+}
+
+// 统计配置存放在数据库配置里，并由 service 做 1 小时缓存。
+// 这里通过 server function 读取，避免 drizzle/db 代码进入客户端 bundle。
 const getAnalyticsConfigs = createServerFn().handler(async () => {
+  const defaults = getDefaultAnalyticsConfigs();
+
+  if (!enableDatabaseFeatures) {
+    return defaults;
+  }
+
   const { getAllConfigs } = await import('@/modules/config/service');
   const configs = await getAllConfigs();
   return {
     gaId: configs.google_analytics_id?.trim() || '',
-    plausibleDomain: configs.plausible_domain?.trim() || '',
-    plausibleSrc: configs.plausible_src?.trim() || '',
+    plausibleDomain: configs.plausible_domain?.trim() || defaults.plausibleDomain,
+    plausibleSrc: configs.plausible_src?.trim() || defaults.plausibleSrc,
   };
 });
 
 export const Route = createRootRoute({
   loader: () => getAnalyticsConfigs(),
   head: () => {
-    // head() runs on the SSR server AND again on the client during hydration.
-    // On the client, app_url falls back to the localhost dev default when
-    // VITE_APP_URL wasn't inlined into the client bundle at build — which would
-    // emit a second, localhost set of hreflang links. Prefer the live origin
-    // on the client so it always matches; the server uses the configured URL.
-    const appUrl =
-      (typeof window !== 'undefined' && window.location?.origin) ||
-      envConfigs.app_url ||
-      '';
+    const appUrl = envConfigs.app_url || '';
     return {
       meta: [
         { charSet: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { title: envConfigs.app_name },
-        { name: 'description', content: envConfigs.app_description },
+        {
+          name: 'google-site-verification',
+          content: 'rr4Vlw4UdW257VmNGdFJR61-NMPpmG577V3Kks38Lxk',
+        },
+        ...seoMeta({
+          title: envConfigs.app_name,
+          description: envConfigs.app_description,
+          url: `${appUrl}/`,
+        }),
       ],
       links: [
-        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
-        { rel: 'apple-touch-icon', href: '/favicon.svg' },
-        ...locales.map((loc) => ({
-          rel: 'alternate',
-          hrefLang: loc,
-          href: localizeUrl(`${appUrl}/`, { locale: loc }).href,
-        })),
+        { rel: 'icon', href: '/favicon.png', type: 'image/png' },
+        { rel: 'apple-touch-icon', href: '/logo.png' },
       ],
     };
   },
@@ -85,7 +115,7 @@ function RootComponent() {
       >
         <Outlet />
         <Toaster position="top-center" richColors />
-        <GoogleOneTap />
+        {enableDatabaseFeatures ? <GoogleOneTap /> : null}
         {analytics?.gaId ? (
           <GoogleAnalytics measurementId={analytics.gaId} />
         ) : null}

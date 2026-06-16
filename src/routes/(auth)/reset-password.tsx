@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { Link, useRouter } from "@/core/i18n/navigation";
 import { resetPassword } from "@/core/auth/client";
 import { envConfigs } from "@/config";
+import { enableDatabaseFeatures } from "@/config/features";
+import { DatabaseFeatureDisabled } from "@/components/database-feature-disabled";
 import { TextField } from "@/components/form-field";
 import { Button } from "@/components/ui/button";
 import {
@@ -32,6 +34,15 @@ const resetSchema = z
   });
 
 function ResetPasswordPage() {
+  if (!enableDatabaseFeatures) {
+    return (
+      <DatabaseFeatureDisabled
+        title="Password reset is temporarily hidden"
+        description="Password reset depends on auth and database tables. Enable VITE_ENABLE_DATABASE_FEATURES=true after database initialization to restore it."
+      />
+    );
+  }
+
     const router = useRouter();
   const [token, setToken] = useState<string | null>(null);
   const [tokenChecked, setTokenChecked] = useState(false);

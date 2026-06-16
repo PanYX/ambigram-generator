@@ -4,12 +4,22 @@ import { LayoutDashboard, Shield, CreditCard, FolderOpen, Settings, Home, LifeBu
 
 import { AppLayout } from "@/components/app-layout";
 import { envConfigs } from "@/config";
+import { enableDatabaseFeatures } from "@/config/features";
+import { DatabaseFeatureDisabled } from "@/components/database-feature-disabled";
 
 export const Route = createFileRoute('/admin')({
   component: AdminLayout,
 });
 
 function AdminLayout() {
+  if (!enableDatabaseFeatures) {
+    return (
+      <DatabaseFeatureDisabled
+        title="Admin is temporarily hidden"
+        description="The admin panel depends on auth, RBAC, and database tables. Enable VITE_ENABLE_DATABASE_FEATURES=true after database initialization to restore it."
+      />
+    );
+  }
     
   const group = m["common.systems.admin"]();
   const navItems = [

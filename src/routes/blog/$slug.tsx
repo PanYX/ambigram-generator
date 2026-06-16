@@ -10,8 +10,9 @@ import { envConfigs } from '@/config';
 import { formatPostDate, loadLocalPost } from '@/content/posts';
 import { getBlogPostFn } from '@/content/posts/server';
 import { Link } from '@/core/i18n/navigation';
+import { seoMeta } from '@/lib/seo';
 import { m } from '@/paraglide/messages.js';
-import { getLocale, localizeUrl } from '@/paraglide/runtime.js';
+import { getLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
 
 export const Route = createFileRoute('/blog/$slug')({
   loader: async ({ params }) => {
@@ -28,12 +29,28 @@ export const Route = createFileRoute('/blog/$slug')({
     const canonical = localizeUrl(`${envConfigs.app_url}/blog/${post.slug}`, {
       locale: locale as any,
     }).href;
+    const title = `${post.title} | ${envConfigs.app_name}`;
+    const urlFor = (loc: string) =>
+      localizeUrl(`${envConfigs.app_url}/blog/${post.slug}`, {
+        locale: loc as any,
+      }).href;
     return {
-      meta: [
-        { title: `${post.title} | ${envConfigs.app_name}` },
-        { name: 'description', content: post.description },
+      meta: seoMeta({
+        title,
+        description: post.description,
+        url: canonical,
+        image: post.image || '/logo.png',
+        type: 'article',
+      }),
+      links: [
+        { rel: 'canonical', href: canonical },
+        ...locales.map((loc) => ({
+          rel: 'alternate',
+          hrefLang: loc,
+          href: urlFor(loc),
+        })),
+        { rel: 'alternate', hrefLang: 'x-default', href: urlFor('en') },
       ],
-      links: [{ rel: 'canonical', href: canonical }],
     };
   },
   component: BlogPostPage,

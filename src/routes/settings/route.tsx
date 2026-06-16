@@ -5,13 +5,24 @@ import { LayoutDashboard, User, CreditCard, Key, Receipt, Coins, Home, LifeBuoy 
 import { AppLayout } from "@/components/app-layout";
 import { SupportWidget } from "@/blocks/support-widget";
 import { envConfigs } from "@/config";
+import { enableDatabaseFeatures } from "@/config/features";
+import { DatabaseFeatureDisabled } from "@/components/database-feature-disabled";
 
 export const Route = createFileRoute('/settings')({
   component: SettingsLayout,
 });
 
 function SettingsLayout() {
+  if (!enableDatabaseFeatures) {
+    return (
+      <DatabaseFeatureDisabled
+        title="Dashboard is temporarily hidden"
+        description="Settings and account pages depend on auth and database tables. Enable VITE_ENABLE_DATABASE_FEATURES=true after database initialization to restore them."
+      />
+    );
+  }
   
+
   const group = m["common.systems.settings"]();
   const navItems = [
     { href: "/settings", label: m["settings.nav.overview"](), icon: LayoutDashboard, group },

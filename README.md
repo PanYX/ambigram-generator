@@ -1,20 +1,24 @@
-# ShipAny Next
+# Band Name Generator
 
-A headless SaaS engine for building AI-powered products with Claude Code. Pre-wired business logic (payments, credits, subscriptions, auth, RBAC, i18n, CMS) with minimal UI — you build your product pages on top.
+AI-powered band name generator for musicians, artists, and music projects. The landing page focuses on generating, comparing, and refining memorable names, while the optional database-backed SaaS features can be enabled when needed.
 
 ## Quick Start
+
+Landing-page-only mode does not require database initialization. The database-backed SaaS UI is hidden by default with `VITE_ENABLE_DATABASE_FEATURES=false`.
 
 ```bash
 pnpm install
 cp .env.example .env.development   # then fill in the values (AUTH_SECRET etc.)
-pnpm db:push
-pnpm rbac:init --admin-email=admin@example.com --admin-password=your-password
 pnpm dev
 ```
 
 > Local env lives in `.env.development` (gitignored). It is loaded by both Vite
 > (`vite dev`) and the `db:*` scripts. Only `VITE_APP_URL`, `VITE_APP_NAME`,
 > `DATABASE_PROVIDER`, `DATABASE_URL`, and `AUTH_SECRET` are required to boot.
+>
+> To restore auth, dashboard, admin, pricing, payments, and support features,
+> initialize the database and set `VITE_ENABLE_DATABASE_FEATURES=true`. See
+> [Restore Database Features](docs/restore-database-features.md).
 
 ## Features
 
@@ -138,4 +142,4 @@ INLINE_IMAGE_MAX_KB=2048
 
 This is proprietary software. See [LICENSE](./LICENSE) for the full license agreement.
 
-**ShipAny** — [shipany.ai](https://shipany.ai)
+**Band Name Generator**

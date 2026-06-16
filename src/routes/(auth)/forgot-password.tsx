@@ -7,6 +7,8 @@ import { localizeHref } from "@/paraglide/runtime.js";
 import { Link } from "@/core/i18n/navigation";
 import { requestPasswordReset } from "@/core/auth/client";
 import { envConfigs } from "@/config";
+import { enableDatabaseFeatures } from "@/config/features";
+import { DatabaseFeatureDisabled } from "@/components/database-feature-disabled";
 import { usePublicConfig } from "@/hooks/use-public-config";
 import { TextField } from "@/components/form-field";
 import { Button } from "@/components/ui/button";
@@ -28,6 +30,15 @@ const forgotSchema = z.object({
 });
 
 function ForgotPasswordPage() {
+  if (!enableDatabaseFeatures) {
+    return (
+      <DatabaseFeatureDisabled
+        title="Password reset is temporarily hidden"
+        description="Password reset depends on auth and database tables. Enable VITE_ENABLE_DATABASE_FEATURES=true after database initialization to restore it."
+      />
+    );
+  }
+
     const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const [sentEmail, setSentEmail] = useState("");

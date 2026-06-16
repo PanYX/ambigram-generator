@@ -2,6 +2,7 @@ import { Link } from "@/core/i18n/navigation";
 import { m } from "@/paraglide/messages.js";
 import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { enableDatabaseFeatures } from "@/config/features";
 import { cn } from "@/lib/utils";
 
 export function CTA() {
@@ -16,18 +17,20 @@ export function CTA() {
           <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-4xl mx-auto leading-relaxed">
             {m["landing.cta.subheadline"]()}
           </p>
-          <div className="mt-8 flex justify-center">
-            <Link
-              href="/settings"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "gap-2 rounded-full px-8 h-12"
-              )}
-            >
-              {m["landing.cta.button"]()}
-              <ArrowRight className="size-4" />
-            </Link>
-          </div>
+          {enableDatabaseFeatures ? (
+            <div className="mt-8 flex justify-center">
+              <Link
+                href="/settings"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "gap-2 rounded-full px-8 h-12"
+                )}
+              >
+                {m["landing.cta.button"]()}
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

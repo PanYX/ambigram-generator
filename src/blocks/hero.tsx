@@ -3,6 +3,7 @@ import { m } from "@/paraglide/messages.js";
 import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { DotPattern } from "@/components/ui/dot-pattern";
+import { enableDatabaseFeatures } from "@/config/features";
 import { cn } from "@/lib/utils";
 import { envConfigs } from "@/config";
 
@@ -27,18 +28,20 @@ export function Hero() {
           {m["landing.hero.subheadline"]()}
         </p>
 
-        <div className="flex items-center justify-center gap-3 pt-4">
-          <Link
-            href="/settings"
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "gap-2 rounded-full px-8 h-12"
-            )}
-          >
-            {m["landing.hero.cta"]()}
-            <ArrowRight className="size-4" />
-          </Link>
-        </div>
+        {enableDatabaseFeatures ? (
+          <div className="flex items-center justify-center gap-3 pt-4">
+            <Link
+              href="/settings"
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "gap-2 rounded-full px-8 h-12"
+              )}
+            >
+              {m["landing.hero.cta"]()}
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );

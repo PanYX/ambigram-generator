@@ -1,12 +1,8 @@
-// Plausible script — rendered as native <script> elements (not next/script)
-// so the tags land in the SSR HTML directly. next/script in App Router is a
-// Client Component; inside an async Server Component it only emits an RSC
-// reference and the real <script> is injected post-hydration — invisible in
-// View Source and to crawlers. Plain <script async defer> loads in parallel
-// with the HTML and is visible to everyone.
+// Plausible 脚本直接渲染为原生 <script>，保证标签出现在 SSR HTML 中。
+// 这样 View Source 和爬虫都能看到脚本，同时 async/defer 不会阻塞页面渲染。
 export function Plausible({
   domain,
-  src = "https://plausible.io/js/script.js",
+  src = "https://ev.adlude.com/js/script.js",
 }: {
   domain: string;
   src?: string;
@@ -14,8 +10,7 @@ export function Plausible({
   if (!domain) return null;
   return (
     <>
-      {/* async={true} flags this to React 19 as a hoistable resource —
-          see google-analytics.tsx for the full rationale. */}
+      {/* async={true} 会让 React 19 把它当作可提升资源处理。 */}
       <script
         id="plausible-init"
         async
