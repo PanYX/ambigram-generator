@@ -72,7 +72,7 @@ export const testSpecs: Record<string, TestSpec> = {
   r2: {
     group: 'r2',
     fields: [
-      { name: 'filename', label: 'Test filename', type: 'text', defaultValue: 'band-name-settings-test.txt' },
+      { name: 'filename', label: 'Test filename', type: 'text', defaultValue: 'ambigram-settings-test.txt' },
     ],
   },
   openai: {

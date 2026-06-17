@@ -77,18 +77,21 @@ export const Route = createRootRoute({
   loader: () => getAnalyticsConfigs(),
   head: () => {
     const appUrl = envConfigs.app_url || '';
+    const locale = getLocale();
     return {
       meta: [
         { charSet: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'google-site-verification',
-          content: 'rr4Vlw4UdW257VmNGdFJR61-NMPpmG577V3Kks38Lxk',
+          content: '5hMxsv0ToV61wbMqKTV4uhBOsOhPF6x0zn66UWXbC60',
         },
         ...seoMeta({
           title: envConfigs.app_name,
           description: envConfigs.app_description,
           url: `${appUrl}/`,
+          keywords: 'ambigram generator, rotational ambigram, mirror ambigram, ambigram tattoo, ambigram logo, reversible word art',
+          locale,
         }),
       ],
       links: [

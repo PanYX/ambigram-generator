@@ -69,7 +69,7 @@ http://localhost:3000/settings
 
 ```bash
 cp wrangler.example.jsonc wrangler.jsonc
-npx wrangler d1 create band-name-db
+npx wrangler d1 create ambigram-db
 ```
 
 2. 填写 `wrangler.jsonc`：
@@ -85,7 +85,7 @@ npx wrangler d1 create band-name-db
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "band-name-db",
+      "database_name": "ambigram-db",
       "database_id": "<database_id_from_wrangler>",
       "migrations_dir": "drizzle"
     }
@@ -98,13 +98,13 @@ npx wrangler d1 create band-name-db
 ```bash
 DATABASE_PROVIDER=d1 pnpm db:setup
 DATABASE_PROVIDER=d1 pnpm db:generate
-npx wrangler d1 migrations apply band-name-db --remote
+npx wrangler d1 migrations apply ambigram-db --remote
 ```
 
 如果要本地预览 D1，改为应用到本地：
 
 ```bash
-npx wrangler d1 migrations apply band-name-db --local
+npx wrangler d1 migrations apply ambigram-db --local
 pnpm cf:build
 pnpm wrangler dev --config .output/server/wrangler.json
 ```

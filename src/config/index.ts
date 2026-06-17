@@ -1,4 +1,4 @@
-export const AUTH_SECRET_PLACEHOLDER = 'band-name-generator-dev-secret-change-in-production';
+export const AUTH_SECRET_PLACEHOLDER = 'ambigram-generator-dev-secret-change-in-production';
 
 // 同构环境变量读取：
 // - 客户端可见变量使用 VITE_ 前缀，并从 import.meta.env 读取。
@@ -13,8 +13,8 @@ const publicEnv = (key: string) => metaEnv[key] ?? procEnv[key];
 export const envConfigs: Record<string, string> = {
   // 应用公开配置
   app_url: publicEnv('VITE_APP_URL') ?? 'http://localhost:3000',
-  app_name: publicEnv('VITE_APP_NAME') ?? 'Band Name Generator',
-  app_description: publicEnv('VITE_APP_DESCRIPTION') ?? 'Generate memorable names for music projects',
+  app_name: publicEnv('VITE_APP_NAME') ?? 'Ambigram Generator',
+  app_description: publicEnv('VITE_APP_DESCRIPTION') ?? 'Create 180-degree rotational and mirror ambigram word art for tattoos, logos, gifts, and typographic sketches. Customize fonts, colors, spacing, stroke, and export PNG.',
   app_logo: publicEnv('VITE_APP_LOGO') ?? '/logo.png',
   plausible_domain: publicEnv('VITE_PLAUSIBLE_DOMAIN') ?? '',
   plausible_src: publicEnv('VITE_PLAUSIBLE_SRC') ?? 'https://ev.adlude.com/js/script.js',

@@ -12,9 +12,9 @@ import { baseLocale } from '@/paraglide/runtime.js';
  * local posts via the pure helpers below.
  */
 export const BLOG_POST_SLUGS = [
-  'how-to-choose-a-band-name',
-  'band-name-ideas-by-genre',
-  'how-to-use-a-band-name-generator',
+  'how-to-use-an-ambigram-generator',
+  'best-words-for-ambigrams',
+  'ambigram-tattoo-logo-licensing-guide',
 ] as const;
 
 export type BlogPostMeta = {

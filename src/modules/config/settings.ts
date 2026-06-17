@@ -83,8 +83,8 @@ export function getSettingGroups(): SettingGroup[] {
 export function getSettings(): Setting[] {
   return [
     // ─── General / App Info ──────────────────────────────────────────
-    { name: 'app_name', title: 'App Name', type: 'text', placeholder: 'My App', group: 'appinfo', tab: 'general' },
-    { name: 'app_description', title: 'App Description', type: 'textarea', placeholder: 'Ship your SaaS faster', group: 'appinfo', tab: 'general' },
+    { name: 'app_name', title: 'App Name', type: 'text', placeholder: 'Ambigram Generator', group: 'appinfo', tab: 'general' },
+    { name: 'app_description', title: 'App Description', type: 'textarea', placeholder: 'Create rotational and mirror ambigram word art', group: 'appinfo', tab: 'general' },
     { name: 'app_url', title: 'App URL', type: 'text', placeholder: 'https://example.com', group: 'appinfo', tab: 'general' },
 
     // ─── General / User Roles ────────────────────────────────────────

@@ -1,6 +1,6 @@
-# Band Name Generator
+# Ambigram Generator
 
-AI-powered band name generator for musicians, artists, and music projects. The landing page focuses on generating, comparing, and refining memorable names, while the optional database-backed SaaS features can be enabled when needed.
+双向字生成器，用于生成 180 度旋转和镜像阅读的 ambigram 字形草图。首页聚焦纹身参考、Logo 方向、礼物和字体设计探索，支持字体、字号、字距、颜色、描边、阴影和 PNG 导出；数据库驱动的 SaaS 功能仍可按需开启。
 
 ## Quick Start
 
@@ -116,7 +116,7 @@ All admin pages include:
 ```env
 # Required (public vars use the VITE_ prefix; secrets stay server-only)
 VITE_APP_URL=http://localhost:3000
-VITE_APP_NAME=My App
+VITE_APP_NAME=Ambigram Generator
 VITE_APP_LOGO=/logo.png
 DATABASE_PROVIDER=sqlite
 DATABASE_URL=file:data/local.db
@@ -142,4 +142,4 @@ INLINE_IMAGE_MAX_KB=2048
 
 This is proprietary software. See [LICENSE](./LICENSE) for the full license agreement.
 
-**Band Name Generator**
+**Ambigram Generator**

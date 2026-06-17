@@ -3,8 +3,8 @@ import { Header } from "@/blocks/header";
 import { Blog } from "@/blocks/blog";
 import { Footer } from "@/blocks/footer";
 import { SupportWidget } from "@/blocks/support-widget";
-import { BandNameGuide } from "@/blocks/band-name-guide";
-import { BandNameTool } from "@/blocks/band-name-tool";
+import { AmbigramGuide } from "@/blocks/ambigram-guide";
+import { AmbigramTool } from "@/blocks/ambigram-tool";
 import { envConfigs } from "@/config";
 import { enableDatabaseFeatures } from "@/config/features";
 import { getBlogPostsFn } from "@/content/posts/server";
@@ -24,8 +24,8 @@ function HomePage() {
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Header />
       <main>
-        <BandNameTool />
-        <BandNameGuide />
+        <AmbigramTool />
+        <AmbigramGuide />
         <Blog posts={posts} />
       </main>
       <Footer />
@@ -44,11 +44,12 @@ export const Route = createFileRoute('/')({
     const locale = loaderData?.locale ?? 'en';
     const urlFor = (loc: string) =>
       localizeUrl(`${envConfigs.app_url}/`, { locale: loc as any }).href;
-    const title = m['landing.hero.headline']({}, { locale: locale as any });
-    const description = m['landing.hero.subheadline']({}, { locale: locale as any });
+    const title = m['seo.home.title']({}, { locale: locale as any });
+    const description = m['seo.home.description']({}, { locale: locale as any });
+    const keywords = m['seo.home.keywords']({}, { locale: locale as any });
     const canonical = urlFor(locale);
     return {
-      meta: seoMeta({ title, description, url: canonical }),
+      meta: seoMeta({ title, description, url: canonical, keywords, locale }),
       links: [
         { rel: 'canonical', href: canonical },
         ...locales.map((loc) => ({
