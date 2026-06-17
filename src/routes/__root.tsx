@@ -84,7 +84,7 @@ export const Route = createRootRoute({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'google-site-verification',
-          content: '5hMxsv0ToV61wbMqKTV4uhBOsOhPF6x0zn66UWXbC60',
+          content: 'R-3WwXyxj68jlqZhV3ssFTtCGBD_dFkXG-TBLWR8OW8',
         },
         ...seoMeta({
           title: envConfigs.app_name,
